@@ -1,0 +1,111 @@
+
+╔═════════════════════════════════════════════[ Test: retrieve_game Tool ]═════════════════════════════════════════════╗
+║ Tests the retrieve_game tool which performs semantic search on the ChromaDB vector database to find games matching   ║
+║ the query.                                                                                                           ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════════════[ Test 1 - Executing ]════════════════════════════════════════════════╗
+║ Query: racing games with realistic physics                                                                           ║
+║ Results to retrieve: 3                                                                                               ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔═════════════════════════════════════════════════[ Query 1 Results ]══════════════════════════════════════════════════╗
+║ Query: racing games with realistic physics                                                                           ║
+║ Results found: 3                                                                                                     ║
+║ 1. Gran Turismo 5 (2010)                                                                                             ║
+║    Platform: PlayStation 3                                                                                           ║
+║    Genre: Racing                                                                                                     ║
+║    Publisher: Sony Computer Entertainment                                                                            ║
+║    Similarity Score: 0.586                                                                                           ║
+║    Description: A comprehensive racing simulator featuring a vast selection of vehicles and tracks, with realistic   ║
+║ d...                                                                                                                 ║
+║ 2. Gran Turismo (1997)                                                                                               ║
+║    Platform: PlayStation 1                                                                                           ║
+║    Genre: Racing                                                                                                     ║
+║    Publisher: Sony Computer Entertainment                                                                            ║
+║    Similarity Score: 0.58                                                                                            ║
+║    Description: A realistic racing simulator featuring a wide array of cars and tracks, setting a new standard for   ║
+║ t...                                                                                                                 ║
+║ 3. Grand Theft Auto: San Andreas (2004)                                                                              ║
+║    Platform: PlayStation 2                                                                                           ║
+║    Genre: Action-adventure                                                                                           ║
+║    Publisher: Rockstar Games                                                                                         ║
+║    Similarity Score: 0.311                                                                                           ║
+║    Description: An expansive open-world game set in the fictional state of San Andreas, following the story of Carl  ║
+║ ...                                                                                                                  ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════════════[ Test 2 - Executing ]════════════════════════════════════════════════╗
+║ Query: action games with combat mechanics                                                                            ║
+║ Results to retrieve: 3                                                                                               ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔═════════════════════════════════════════════════[ Query 2 Results ]══════════════════════════════════════════════════╗
+║ Query: action games with combat mechanics                                                                            ║
+║ Results found: 3                                                                                                     ║
+║ 1. Super Smash Bros. Melee (2001)                                                                                    ║
+║    Platform: GameCube                                                                                                ║
+║    Genre: Fighting                                                                                                   ║
+║    Publisher: Nintendo                                                                                               ║
+║    Similarity Score: 0.33                                                                                            ║
+║    Description: A crossover fighting game featuring characters from various Nintendo franchises battling it out in   ║
+║ d...                                                                                                                 ║
+║ 2. Kinect Adventures! (2010)                                                                                         ║
+║    Platform: Xbox 360                                                                                                ║
+║    Genre: Party                                                                                                      ║
+║    Publisher: Microsoft Game Studios                                                                                 ║
+║    Similarity Score: 0.327                                                                                           ║
+║    Description: A collection of mini-games designed to showcase the capabilities of the Kinect motion sensor....     ║
+║ 3. Gran Turismo (1997)                                                                                               ║
+║    Platform: PlayStation 1                                                                                           ║
+║    Genre: Racing                                                                                                     ║
+║    Publisher: Sony Computer Entertainment                                                                            ║
+║    Similarity Score: 0.304                                                                                           ║
+║    Description: A realistic racing simulator featuring a wide array of cars and tracks, setting a new standard for   ║
+║ t...                                                                                                                 ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════════════[ Test 3 - Executing ]════════════════════════════════════════════════╗
+║ Query: games about platforming and exploration                                                                       ║
+║ Results to retrieve: 3                                                                                               ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔═════════════════════════════════════════════════[ Query 3 Results ]══════════════════════════════════════════════════╗
+║ Query: games about platforming and exploration                                                                       ║
+║ Results found: 3                                                                                                     ║
+║ 1. Super Mario 64 (1996)                                                                                             ║
+║    Platform: Nintendo 64                                                                                             ║
+║    Genre: Platformer                                                                                                 ║
+║    Publisher: Nintendo                                                                                               ║
+║    Similarity Score: 0.416                                                                                           ║
+║    Description: A groundbreaking 3D platformer that set new standards for the genre, featuring Mario's quest to      ║
+║ resc...                                                                                                              ║
+║ 2. Super Mario World (1990)                                                                                          ║
+║    Platform: Super Nintendo Entertainment System (SNES)                                                              ║
+║    Genre: Platformer                                                                                                 ║
+║    Publisher: Nintendo                                                                                               ║
+║    Similarity Score: 0.414                                                                                           ║
+║    Description: A classic platformer where Mario embarks on a quest to save Princess Toadstool and Dinosaur Land     ║
+║ fro...                                                                                                               ║
+║ 3. Kinect Adventures! (2010)                                                                                         ║
+║    Platform: Xbox 360                                                                                                ║
+║    Genre: Party                                                                                                      ║
+║    Publisher: Microsoft Game Studios                                                                                 ║
+║    Similarity Score: 0.392                                                                                           ║
+║    Description: A collection of mini-games designed to showcase the capabilities of the Kinect motion sensor....     ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔═══════════════════════════════════════════════════[ Test Summary ]═══════════════════════════════════════════════════╗
+║ retrieve_game Tool Test Complete!                                                                                    ║
+║ The tool successfully:                                                                                               ║
+║ 1. Queries ChromaDB vector database with semantic search                                                             ║
+║ 2. Returns relevant games with metadata                                                                              ║
+║ 3. Provides similarity scores for ranking                                                                            ║
+║ 4. Formats results as structured dictionaries                                                                        ║
+║ This tool is ready to be used by the AI agent for answering                                                          ║
+║ questions about games from the internal database.                                                                    ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+real	0m12.713s
+user	0m5.919s
+sys	0m4.845s

@@ -1,0 +1,81 @@
+
+╔══════════════════════════════════════════[ Test: evaluate_retrieval Tool ]═══════════════════════════════════════════╗
+║ Tests the evaluate_retrieval tool which uses an LLM as a judge to determine if retrieved documents are sufficient to ║
+║ answer a question.                                                                                                   ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════════════[ Test 1 - Executing ]════════════════════════════════════════════════╗
+║ Question: What racing games are in the database?                                                                     ║
+║ Expected: Should find relevant racing games - expect USEFUL                                                          ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔═══════════════════════════════════════════════════[ Test Case 1 ]════════════════════════════════════════════════════╗
+║ Question: What racing games are in the database?                                                                     ║
+║ Retrieved 3 games:                                                                                                   ║
+║   - Gran Turismo 5 (2010) - Score: 0.476                                                                             ║
+║   - Gran Turismo (1997) - Score: 0.465                                                                               ║
+║   - Mario Kart 8 Deluxe (2017) - Score: 0.316                                                                        ║
+║ Evaluation Results:                                                                                                  ║
+║   Useful: True                                                                                                       ║
+║   Confidence: 1.0                                                                                                    ║
+║   Recommendation: use_internal                                                                                       ║
+║   Explanation: The retrieved information lists three racing games, providing their names, platforms, genres,         ║
+║ publishers, years, and descriptions, which directly answers the user's question about what racing games are in the   ║
+║ database.                                                                                                            ║
+║ Expected: Should find relevant racing games - expect USEFUL                                                          ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════════════[ Test 2 - Executing ]════════════════════════════════════════════════╗
+║ Question: When was PlayStation 5 released?                                                                           ║
+║ Expected: Database has old games - expect NOT USEFUL (needs web search)                                              ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔═══════════════════════════════════════════════════[ Test Case 2 ]════════════════════════════════════════════════════╗
+║ Question: When was PlayStation 5 released?                                                                           ║
+║ Retrieved 3 games:                                                                                                   ║
+║   - Marvel's Spider-Man 2 (2023) - Score: 0.537                                                                      ║
+║   - Gran Turismo 5 (2010) - Score: 0.459                                                                             ║
+║   - Marvel's Spider-Man (2018) - Score: 0.409                                                                        ║
+║ Evaluation Results:                                                                                                  ║
+║   Useful: False                                                                                                      ║
+║   Confidence: 0.0                                                                                                    ║
+║   Recommendation: web_search                                                                                         ║
+║   Explanation: The retrieved information does not contain the release date of the PlayStation 5, which is the        ║
+║ specific information needed to answer the user's question.                                                           ║
+║ Expected: Database has old games - expect NOT USEFUL (needs web search)                                              ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════════════[ Test 3 - Executing ]════════════════════════════════════════════════╗
+║ Question: Which games were published by Nintendo?                                                                    ║
+║ Expected: Should find Nintendo games if present - depends on data                                                    ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔═══════════════════════════════════════════════════[ Test Case 3 ]════════════════════════════════════════════════════╗
+║ Question: Which games were published by Nintendo?                                                                    ║
+║ Retrieved 3 games:                                                                                                   ║
+║   - Wii Sports (2006) - Score: 0.418                                                                                 ║
+║   - Super Mario World (1990) - Score: 0.363                                                                          ║
+║   - Super Mario 64 (1996) - Score: 0.349                                                                             ║
+║ Evaluation Results:                                                                                                  ║
+║   Useful: True                                                                                                       ║
+║   Confidence: 0.9                                                                                                    ║
+║   Recommendation: use_internal                                                                                       ║
+║   Explanation: The retrieved information lists several games published by Nintendo, including 'Wii Sports', 'Super   ║
+║ Mario World', and 'Super Mario 64', which directly answers the user's question about Nintendo's published games.     ║
+║ Expected: Should find Nintendo games if present - depends on data                                                    ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔═══════════════════════════════════════════════════[ Test Summary ]═══════════════════════════════════════════════════╗
+║ evaluate_retrieval Tool Test Complete!                                                                               ║
+║ The tool successfully:                                                                                               ║
+║ 1. Uses LLM to judge retrieval quality                                                                               ║
+║ 2. Returns structured evaluation (useful, confidence, recommendation)                                                ║
+║ 3. Provides explanations for decisions                                                                               ║
+║ 4. Determines whether to use internal knowledge or web search                                                        ║
+║ This tool enables the agent to make intelligent decisions about                                                      ║
+║ when to use internal data vs. when to search the web.                                                                ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+real	0m18.872s
+user	0m5.928s
+sys	0m4.521s

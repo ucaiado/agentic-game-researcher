@@ -1,0 +1,75 @@
+
+╔════════════════════════════════════════════[ Test: game_web_search Tool ]════════════════════════════════════════════╗
+║ Tests the game_web_search tool which uses Tavily API to search the web for current game information not in the local ║
+║ database.                                                                                                            ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════════════[ Test 1 - Executing ]════════════════════════════════════════════════╗
+║ Query: What are the best games released in 2024?                                                                     ║
+║ Context: Recent information not in database - needs web search                                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔═════════════════════════════════════════════════[ Query 1 Results ]══════════════════════════════════════════════════╗
+║ Query: What are the best games released in 2024?                                                                     ║
+║ Answer: The best games of 2024 include Helldivers 2, Dragon's Dogma 2, and Final Fantasy 7 Rebirth. These titles     ║
+║ received high praise for their gameplay and innovation.                                                              ║
+║ Sources (5):                                                                                                         ║
+║   1. https://www.gamespot.com/gallery/best-reviewed-games-2024/2900-5065/                                            ║
+║   2. https://www.supergamesite64.com/opinion/the-best-games-of-2024-ranked/                                          ║
+║   3. https://www.polygon.com/what-to-play/24078256/best-video-games-2024/                                            ║
+║   4. https://www.ign.com/articles/the-best-reviewed-games-of-2024                                                    ║
+║   5. https://www.metacritic.com/pictures/best-pc-games-of-2024/                                                      ║
+║ Context: Recent information not in database - needs web search                                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════════════[ Test 2 - Executing ]════════════════════════════════════════════════╗
+║ Query: Is Elden Ring available on Nintendo Switch?                                                                   ║
+║ Context: Platform availability question - current data from web                                                      ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔═════════════════════════════════════════════════[ Query 2 Results ]══════════════════════════════════════════════════╗
+║ Query: Is Elden Ring available on Nintendo Switch?                                                                   ║
+║ Answer: Elden Ring is not available on current Nintendo Switch, but will be on Nintendo Switch 2 in 2025.            ║
+║ Sources (5):                                                                                                         ║
+║   1. https://en.bandainamcoent.eu/elden-ring/news/elden-ring-tarnished-edition-among-slate-of-three-bandai-namco-    ║
+║ games-coming                                                                                                         ║
+║   2. https://www.youtube.com/watch?v=YjpTIH6Gttk                                                                     ║
+║   3. https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/ELDEN-RING-Tarnished-                              ║
+║ Edition-2791969.html?srsltid=AfmBOopSn83eZVxLH3IMCJaf990oyOsje6VU340nx17Wu9x6IZNGpo6A                                ║
+║   4. https://www.youtube.com/watch?v=j4qESdsPE_k                                                                     ║
+║   5. https://www.resetera.com/threads/ign-elden-ring-on-switch-2-is-a-disaster-in-handheld-mode.1276014/             ║
+║ Context: Platform availability question - current data from web                                                      ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════════════[ Test 3 - Executing ]════════════════════════════════════════════════╗
+║ Query: What is the latest Zelda game?                                                                                ║
+║ Context: Recent release information - web search required                                                            ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔═════════════════════════════════════════════════[ Query 3 Results ]══════════════════════════════════════════════════╗
+║ Query: What is the latest Zelda game?                                                                                ║
+║ Answer: The latest Zelda game is The Legend of Zelda: Tears of the Kingdom, released in 2023. It follows Breath of   ║
+║ the Wild and expands the game's world.                                                                               ║
+║ Sources (5):                                                                                                         ║
+║   1. https://www.digitaltrends.com/gaming/zelda-games-order/                                                         ║
+║   2. https://www.reddit.com/r/truezelda/comments/1jbyryq/all_everything_we_know_about_the_next_zelda_game/           ║
+║   3. https://www.ign.com/articles/all-zelda-games-on-nintendo-switch                                                 ║
+║   4. https://en.wikipedia.org/wiki/The_Legend_of_Zelda                                                               ║
+║   5. https://zelda.nintendo.com/                                                                                     ║
+║ Context: Recent release information - web search required                                                            ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔═══════════════════════════════════════════════════[ Test Summary ]═══════════════════════════════════════════════════╗
+║ game_web_search Tool Test Complete!                                                                                  ║
+║ The tool successfully:                                                                                               ║
+║ 1. Searches the web using Tavily API                                                                                 ║
+║ 2. Returns AI-generated answers from web results                                                                     ║
+║ 3. Provides source URLs for verification                                                                             ║
+║ 4. Handles errors gracefully                                                                                         ║
+║ This tool serves as the fallback when internal database                                                              ║
+║ doesn't have sufficient information to answer questions.                                                             ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+real	0m14.453s
+user	0m5.534s
+sys	0m4.004s
