@@ -1,0 +1,25 @@
+# Core Dependencies
+chromadb>=1.0.4
+openai>=1.74.0
+tavily-python>=0.5.0
+python-dotenv>=1.1.0
+pydantic>=2.11.3
+
+# Jupyter
+notebook>=7.1.0
+jupyterlab>=4.0.0
+ipykernel>=6.29.0
+jupytext>=1.16.0
+papermill>=2.4.0
+ipywidgets>=8.0.0
+
+# Development & Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Code Quality
+pylint>=3.0.0
+ruff>=0.1.0
+
+# Utilities
+fastprogress>=1.0.0

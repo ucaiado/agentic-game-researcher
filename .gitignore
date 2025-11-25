@@ -1,0 +1,45 @@
+# Specification files in docs folder
+docs/specs*.md
+docs/rubric.md
+docs/specs_summary.md
+docs/todos_coverage.md
+tests/*.csv
+
+# ChromaDB data (keep only .gitkeep)
+docs/chromadb/*
+!docs/chromadb/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment variables
+.env
+.env.local
+
+# Docker
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+*_executed.ipynb
+# Keep executed notebooks in docs/output/ for submission
+!docs/output/*.ipynb
+
+# RAG Agent generated files
+chunks-*.csv
+embeddings-*.csv
