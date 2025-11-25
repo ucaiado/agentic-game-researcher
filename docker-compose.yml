@@ -1,0 +1,40 @@
+x-udaplay-common:
+  &udaplay-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: udaplay:latest
+  container_name: udaplay
+  working_dir: /app
+  volumes:
+    # Map local code to container for live development
+    - ./src:/app/src
+    - ./notebooks:/app/notebooks
+    - ./tests:/app/tests
+    - ./scripts:/app/scripts
+    - ./docs:/app/docs
+    - ./.pylintrc:/app/.pylintrc
+    - ./.env:/app/.env
+  environment:
+    - PYTHONPATH=/app/src
+    - TZ=America/Sao_Paulo
+  stdin_open: true
+  tty: true
+  mem_limit: 10G
+  mem_reservation: 2G
+  cpus: 2
+  ports:
+    - "8888:8888"
+
+services:
+  udaplay:
+    <<: *udaplay-common
+
+  jupyter:
+    <<: *udaplay-common
+    profiles:
+      - jupyter
+    command: >
+      bash -c "
+      jupyter notebook --allow-root --no-browser --ip=0.0.0.0 --notebook-dir=/app/notebooks --NotebookApp.token='' --port=8888
+      "
